@@ -1,57 +1,24 @@
-# Sana Factory MVP
+# Sana Factory
 
-로컬 AI 기반 중국어 숏츠 자동 생성 MVP입니다.
+로컬 AI 기반 숏츠 제작을 탐색하기 위해 AI 코딩 도구와 바이브코딩 방식으로 만든 **미완성 프로토타입**입니다.
 
-## 실행
+## 현재 상태
 
-### 1. 백엔드
+이 저장소를 완성된 MVP나 안정적으로 실행 가능한 제품으로 소개하지 않습니다. 기획한 흐름과 일부 구현 코드가 들어 있지만, 전체 기능의 연결과 실행을 검증하지 않았습니다. 아래 실행 안내와 API 예시는 목표/개발 메모일 수 있으며, 현재 동작을 보증하지 않습니다.
 
-```bash
-cd backend
-source .venv/bin/activate
-python -m uvicorn app.main:app --reload --port 8000
-```
+## 참여 방식
 
-### 2. 프론트엔드
+저는 제품 아이디어, 요구사항과 사용자 흐름을 정리하고 AI가 생성한 코드와 결과물을 검토하는 방식으로 참여했습니다. 이 저장소에 적힌 프레임워크와 언어는 프로젝트 구현에 사용된 기술이며, 제 개인적인 숙련도나 독립 구현 경험을 의미하지 않습니다.
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+## 계획했던 구성
 
-### 3. Ollama
+- 숏츠 주제와 학습 수준 입력
+- 로컬 LLM 기반 대본 초안
+- 자막과 영상 출력
+- Ollama 및 FFmpeg 활용 검토
 
-```bash
-ollama pull qwen2.5:7b
-```
+위 항목은 기획 범위이며, 모두 완성되거나 확인된 기능이라는 뜻은 아닙니다.
 
-`.env`의 `OLLAMA_MODEL`을 설치한 모델명과 맞추세요.
+## 다음 단계
 
-### 4. FFmpeg
-
-MP4 렌더링을 위해 필요합니다.
-
-```bash
-brew install ffmpeg
-```
-
-## 사용법
-
-1. http://localhost:3000 접속
-2. 주제 입력
-3. `주제로 숏츠 자동 생성` 클릭
-4. MP4, ASS, JSON 결과 확인
-
-## API
-
-- POST `/api/v1/shorts/generate`
-
-```json
-{
-  "topic": "카페",
-  "level": "HSK 1",
-  "duration": "20초",
-  "subtitle_position": "하단 중앙"
-}
-```
+실행 환경과 실제 구현 상태를 파일 단위로 확인하고, 작동하는 흐름과 미구현 항목을 구분해 README와 제품 범위를 다시 정리해야 합니다. 그 전까지는 포트폴리오에서 완성작으로 제시하지 않습니다.
